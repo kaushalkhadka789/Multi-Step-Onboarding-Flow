@@ -1,0 +1,59 @@
+/*
+ * index.css — Tailwind v4 entry point + design tokens
+ * ─────────────────────────────────────────────────────────────
+ * Tailwind v4 uses a CSS-first configuration approach.
+ * The @import directive loads the framework, and @theme
+ * defines custom design tokens.
+ *
+ * NOTE: The Google Fonts @import MUST come before Tailwind's
+ * @import — CSS spec requires all @import rules to precede
+ * other statements.
+ */
+
+/* ── Google Font: Inter ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ── Custom theme tokens ─────────────────────────────────── */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Global base styles ──────────────────────────────────── */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Smooth scrollbar for the entire page */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700;
+    border-radius: 999px;
+  }
+
+  /* Remove default focus outline; we use custom focus styles */
+  *:focus {
+    outline: none;
+  }
+
+  /* Custom selection color */
+  ::selection {
+    @apply bg-indigo-500/20 text-indigo-900 dark:text-indigo-100;
+  }
+}
